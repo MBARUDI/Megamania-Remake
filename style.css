@@ -24,5 +24,41 @@ canvas {
   background-color: #111;
   border: 4px solid #333;
   box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
-  image-rendering: pixelated; /* Mantém o visual retro sem blur */
+  image-rendering: pixelated;
+  max-width: 100vw;
+  max-height: 80vh; /* Deixa espaço para os botões em telas pequenas */
+  object-fit: contain;
+}
+
+#mobile-controls {
+  display: none; /* Esconde por padrão no PC */
+  width: 100%;
+  max-width: 600px;
+  justify-content: space-between;
+  padding: 20px;
+  margin-top: 10px;
+}
+
+.control-btn {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid #555;
+  color: #FFF;
+  font-size: 30px;
+  padding: 20px 30px;
+  border-radius: 10px;
+  touch-action: manipulation; /* Evita zoom ao tocar rápido */
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.control-btn:active {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Mostra os controles apenas em telas menores ou com toque */
+@media (max-width: 768px) {
+  #mobile-controls {
+    display: flex;
+  }
 }

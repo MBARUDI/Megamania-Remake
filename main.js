@@ -384,6 +384,40 @@ window.addEventListener('keyup', (e) => {
   if (e.code === 'Space') keys.Space = false;
 });
 
+// --- CONTROLES MOBILE ---
+const btnLeft = document.getElementById('btn-left');
+const btnRight = document.getElementById('btn-right');
+const btnShoot = document.getElementById('btn-shoot');
+
+const handleMobilePress = (btn, code) => {
+  if (!btn) return;
+  
+  const pressDown = (e) => {
+    if (e.cancelable) e.preventDefault(); // Evita zoom/scroll no celular
+    keys[code] = true;
+    if (code === 'Space' && (gameState.current === STATE.MENU || gameState.current === STATE.GAMEOVER)) {
+      startGame();
+    }
+  };
+  
+  const pressUp = (e) => {
+    if (e.cancelable) e.preventDefault();
+    keys[code] = false;
+  };
+
+  btn.addEventListener('touchstart', pressDown, { passive: false });
+  btn.addEventListener('touchend', pressUp, { passive: false });
+  
+  // Para funcionar com o clique do mouse também (teste no PC)
+  btn.addEventListener('mousedown', pressDown);
+  btn.addEventListener('mouseup', pressUp);
+  btn.addEventListener('mouseleave', pressUp);
+};
+
+handleMobilePress(btnLeft, 'ArrowLeft');
+handleMobilePress(btnRight, 'ArrowRight');
+handleMobilePress(btnShoot, 'Space');
+
 // --- UPDATE & DRAW ---
 function update(dt) {
   if (gameState.current !== STATE.PLAYING) return;
